@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "version": 2,
+  "fields": {
+    "emotion": {
+      "type": "enum",
+      "label": "Emotion",
+      "description": "Auto switches moods when idle, or pick a fixed expression (also controllable via API).",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "Auto (Random Idle)" },
+        { "value": "idle", "label": "Idle" },
+        { "value": "happy", "label": "Happy" },
+        { "value": "thinking", "label": "Thinking" },
+        { "value": "working", "label": "Working" },
+        { "value": "searching", "label": "Searching" },
+        { "value": "wink", "label": "Wink / Proud" },
+        { "value": "surprised", "label": "Surprised" },
+        { "value": "starry", "label": "Starry" },
+        { "value": "pat", "label": "Head Pat" },
+        { "value": "sleepy", "label": "Sleepy" },
+        { "value": "annoyed", "label": "Annoyed" },
+        { "value": "dizzy", "label": "Dizzy / Error" }
+      ]
+    },
+    "idle_interval_sec": {
+      "type": "integer",
+      "label": "Idle Switch (sec)",
+      "description": "Seconds between autonomous random mood changes while in Auto mode.",
+      "default": 14,
+      "min": 5,
+      "max": 300,
+      "step": 1
+    },
+    "show_hud": {
+      "type": "boolean",
+      "label": "Show Mood Label",
+      "description": "Briefly show the emotion name on the front display when switching.",
+      "default": true
+    },
+    "led_mood": {
+      "type": "boolean",
+      "label": "Mood LED Glow",
+      "description": "Pulse the status LED softly with a matching color when switching expressions.",
+      "default": false
+    }
+  }
+}
