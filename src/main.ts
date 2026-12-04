@@ -35,7 +35,6 @@ import { EyesRenderer } from "./renderer";
 const APP = manifest.id;
 const HUD_DURATION_MS = 1400;
 const REACTION_DURATION_MS = 4500;
-const MAILBOX_CHECK_MS = 2000;
 const POKE_SEQUENCE: readonly EmotionId[] = ["surprised", "annoyed", "dizzy"];
 const PAT_SEQUENCE: readonly EmotionId[] = ["pat", "happy", "starry"];
 
@@ -208,13 +207,17 @@ function main(): void {
         .check(config)
         .then(({ command, config: updatedConfig }) => {
           if (stopped) return;
+          const pollChanged = updatedConfig.pollIntervalMs !== config.pollIntervalMs;
           config = updatedConfig;
+          if (pollChanged) {
+            startMailboxWatcher();
+          }
           if (command) {
             applyAgentCommand(command);
           }
         })
         .catch(report);
-    }, MAILBOX_CHECK_MS);
+    }, config.pollIntervalMs);
   }
 
   // Physical button and encoder wheel input handling (`short` for taps, `long` for holds)

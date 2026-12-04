@@ -61,6 +61,7 @@ Configurable from the BUSY Bar settings menu or web UI:
 - **Idle Switch (sec)** (`5–300`, default `14`): base interval between autonomous mood changes in Auto mode.
 - **Show Mood Label** (default `true`): briefly show the expression label on the front display when switching.
 - **Mood LED Glow** (default `false`): pulse the status LED with a matching tint when switching expressions.
+- **API Poll (ms)** (`500–10000`, step `500`, default `2000`): how often to poll the Storage Mailbox for agent commands.
 
 ---
 

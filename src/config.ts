@@ -13,6 +13,8 @@ export interface AppConfig {
   readonly showHud: boolean;
   /** Pulse the device status LED softly on mood switch. */
   readonly ledMood: boolean;
+  /** Interval in milliseconds for polling the on-device Storage Mailbox. */
+  readonly pollIntervalMs: number;
 }
 
 export const DEFAULT_CONFIG: AppConfig = {
@@ -20,6 +22,7 @@ export const DEFAULT_CONFIG: AppConfig = {
   idleIntervalMs: 14_000,
   showHud: true,
   ledMood: false,
+  pollIntervalMs: 2000,
 };
 
 function clampInt(value: unknown, fallback: number, min: number, max: number): number {
@@ -44,12 +47,14 @@ export function parseConfig(raw: SettingsValues | null): AppConfig {
   const idleSec = clampInt(raw.idle_interval_sec, 14, 5, 300);
   const showHud = typeof raw.show_hud === "boolean" ? raw.show_hud : DEFAULT_CONFIG.showHud;
   const ledMood = typeof raw.led_mood === "boolean" ? raw.led_mood : DEFAULT_CONFIG.ledMood;
+  const pollIntervalMs = clampInt(raw.poll_interval_ms, DEFAULT_CONFIG.pollIntervalMs, 500, 10_000);
 
   return {
     emotionSetting,
     idleIntervalMs: idleSec * 1000,
     showHud,
     ledMood,
+    pollIntervalMs,
   };
 }
 

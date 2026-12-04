@@ -19,6 +19,7 @@ const APP = manifest.id;
 const BASE_URL = `http://${__BUSY_ADDR__}`;
 const STORAGE_CMD_PATH = "/ext/data/command.json";
 const STORAGE_STATUS_PATH = "/ext/data/status.json";
+const SETTINGS_REFRESH_MS = 6000;
 
 export type ControlMode = "auto" | "manual" | "agent";
 
@@ -105,11 +106,12 @@ export class AgentBridge {
   private lastSettingsEmotion: "auto" | EmotionId = "auto";
   private checkInFlight = false;
   private statusInFlight = false;
-  private checkCount = 0;
+  private lastSettingsCheckAt = 0;
 
   /** Detects firmware capabilities (storage sandbox requires API >= 27.15.0 / fw 1.4.1+). */
   async init(initialConfig: AppConfig): Promise<void> {
     this.lastSettingsEmotion = initialConfig.emotionSetting;
+    this.lastSettingsCheckAt = Date.now();
     try {
       const res = await fetch(`${BASE_URL}/api/version`);
       if (res.ok) {
@@ -184,7 +186,6 @@ export class AgentBridge {
       return { command: null, config: currentConfig };
     }
     this.checkInFlight = true;
-    this.checkCount += 1;
 
     try {
       let nextConfig = currentConfig;
@@ -197,8 +198,10 @@ export class AgentBridge {
         }
       }
 
-      // 2. Periodically refresh Settings (every 3rd cycle to conserve device HTTP load)
-      if (this.checkCount % 3 === 0) {
+      // 2. Periodically refresh Settings (time-throttled so fast mailbox polling doesn't spam settings)
+      const now = Date.now();
+      if (now - this.lastSettingsCheckAt >= SETTINGS_REFRESH_MS) {
+        this.lastSettingsCheckAt = now;
         const loaded = await loadAppConfig();
         nextConfig = loaded;
         if (loaded.emotionSetting !== this.lastSettingsEmotion) {

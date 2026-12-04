@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "version": 2,
+  "version": 3,
   "fields": {
     "emotion": {
       "type": "enum",
@@ -43,6 +43,15 @@
       "label": "Mood LED Glow",
       "description": "Pulse the status LED softly with a matching color when switching expressions.",
       "default": false
+    },
+    "poll_interval_ms": {
+      "type": "integer",
+      "label": "API Poll (ms)",
+      "description": "How often to check the Storage Mailbox for agent commands (500-10000 ms). Lower reacts faster; higher saves device load.",
+      "default": 2000,
+      "min": 500,
+      "max": 10000,
+      "step": 500
     }
   }
 }
