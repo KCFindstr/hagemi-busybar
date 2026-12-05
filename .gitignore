@@ -20,9 +20,8 @@ dist
 __pycache__/
 *.py[cod]
 
-# Local emulator captures (keep catalog screenshots/front-*.png and back-*.png tracked)
+# Local emulator captures
 media/
-screenshots/*@*x.png
 
 # Kept out of the public repository by BUSY Bar Emulator
 .busy/
