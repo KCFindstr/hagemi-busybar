@@ -1498,51 +1498,45 @@ def write_anim(
 
 
 # ---------------------------------------------------------------------------
-# App Icons (8x8 Front Color + 11x11 Back Grayscale: Hagemi's cat ear + tuft)
+# App Icons (8x8 Front Color + 11x11 Back 1-bit: Pair of Hagemi cat ears)
 # ---------------------------------------------------------------------------
 def generate_icons(appmeta_dir: Path) -> None:
     front_grid = [
-        "..D.....",
-        "..DD....",
-        ".DLHD...",
-        ".DPLHD..",
-        "DQPPLHD.",
-        "DQPPWLHD",
-        "LHPWWWHL",
-        "HHHLLHHH",
+        "........",
+        ".B....B.",
+        "BLB..BLB",
+        "BPB..BPB",
+        "BPPBBPPB",
+        "BBBBBBBB",
+        "B......B",
+        "........",
     ]
     cmap: dict[str, RGBA] = {
         ".": (0, 0, 0, 0),
-        "D": (0x3C, 0x38, 0x88, 255),
-        "H": (0x74, 0x7C, 0xF4, 255),
-        "L": (0xB2, 0xC0, 0xFF, 255),
-        "P": (0xFF, 0x8F, 0xC8, 255),
-        "Q": (0xE0, 0x60, 0x9E, 255),
-        "W": (0xF4, 0xF0, 0xFF, 255),
+        "B": (0x54, 0x6E, 0xFF, 255),  # cobalt blue ears
+        "L": (0x92, 0xAC, 0xFF, 255),  # light blue highlight
+        "P": (0xFF, 0x58, 0xC0, 255),  # bright pink inner ear
     }
     front = Image.new("RGBA", (8, 8))
     front.putdata([cmap[ch] for row in front_grid for ch in row])
     front.save(appmeta_dir / "icon_front_8x8.png", "PNG")
 
     back_grid = [
-        "...2.......",
-        "...22......",
-        "..2332.....",
-        "..21332....",
-        ".2311332...",
-        ".23111332..",
-        "2311111332.",
-        "2311114133.",
-        "3311144413.",
-        "33314444433",
-        "33333333333",
+        "...........",
+        "..W.....W..",
+        ".WWW...WWW.",
+        ".W.W...W.W.",
+        "WW.WW.WW.WW",
+        "WW.WWWWW.WW",
+        "WWWWWWWWWWW",
+        "WW.......WW",
+        "W.........W",
+        "...........",
+        "...........",
     ]
     gmap: dict[str, RGBA] = {
         ".": (0, 0, 0, 0),
-        "1": (0x55, 0x55, 0x55, 255),
-        "2": (0x88, 0x88, 0x88, 255),
-        "3": (0xBB, 0xBB, 0xBB, 255),
-        "4": (0xFF, 0xFF, 0xFF, 255),
+        "W": (0xFF, 0xFF, 0xFF, 255),
     }
     back = Image.new("RGBA", (11, 11))
     back.putdata([gmap[ch] for row in back_grid for ch in row])
