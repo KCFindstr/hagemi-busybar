@@ -108,10 +108,31 @@ def put(g: Grid, x: int, y: int, col: str) -> None:
         g[y][x] = col
 
 
+_BOB_CLEAR_BOTTOM = {
+    "mouth", "mouth_in", "blush", "blush_h", "blush_s", "nose",
+    "b0", "b1", "b2", "b3", "b4", "e0", "e1", "e2", "e3", "e4",
+    "white", "scl_s", "lash", "lash_w", "lash_r",
+}
+_BOB_CLEAR_TOP = {"rb_out", "rb_d", "rb_m", "rb_hi", "bell_d", "bell_m", "bell_hi"}
+
+
 def bob(g: Grid, dy: int) -> Grid:
     if dy == 0:
         return g
-    return [g[min(H - 1, max(0, y - dy))][:] for y in range(H)]
+    out = [g[min(H - 1, max(0, y - dy))][:] for y in range(H)]
+    if dy < 0:
+        # Uncovered bottom rows below the lifted face stay clean skin (never duplicate mouth/blush/iris).
+        for y in range(H + dy, H):
+            for x in range(W):
+                if out[y][x] in _BOB_CLEAR_BOTTOM:
+                    out[y][x] = "skin"
+    elif dy > 0:
+        # Uncovered top rows above a downward nod keep clean hair (never stretch top of ribbon bow).
+        for y in range(0, dy):
+            for x in range(W):
+                if out[y][x] in _BOB_CLEAR_TOP:
+                    out[y][x] = "h_lit"
+    return out
 
 
 def to_image(g: Grid) -> Image.Image:
