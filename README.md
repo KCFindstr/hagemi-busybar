@@ -12,7 +12,7 @@ Animated pixel-art eyes (**Hagemi Eyes**) for the [BUSY Bar](https://busy.app) (
 - **Smooth blink-through transitions** whenever her mood changes (`half-shut → closed → half-open → new mood`).
 - **Playful hardware interactions**: turn the wheel to browse moods, pat her head, or poke her to watch her react.
 - **Zero-server Agent Control (Storage Mailbox)**: push expressions directly to your BUSY Bar from AI coding agents or any script using the bar's built-in HTTP API.
-- **Synced back OLED dashboard** showing the current mood, kaomoji, control mode (`AUTO` / `LOCK` / `API`), and button hints.
+- **Synced back OLED & optional Mood LED Glow**: the back OLED shows the current mood, kaomoji, control mode (`AUTO` / `LOCK` / `API`), and button hints; with **Mood LED Glow** on, the status LED blinks in a matching color each time the expression changes.
 - **Wide firmware support**: runs on BUSY Bar firmware `1.3.1`, `1.4.1`, and `1.5.1` (default 128 KiB heap).
 
 ---
@@ -25,14 +25,14 @@ Animated pixel-art eyes (**Hagemi Eyes**) for the [BUSY Bar](https://busy.app) (
 
 | ID | Mood | Aliases |
 | --- | --- | --- |
-| `idle` | Glances right/left, blinks, twinkling star hairpin | `calm`, `rest`, `default` |
+| `idle` | Glances right/left, blinks, hair breeze & twinkling ribbon bell | `calm`, `rest`, `default` |
 | `happy` | Cheerful closed eyes with a little smile, bouncy hop & sparkles | `cheer`, `done`, `success`, `joy` |
 | `thinking` | Looks off to the side and half-blinks | `think`, `deepthink`, `ponder` |
 | `working` | Focused left-to-right scanning with flickering monitor glint | `work`, `coding`, `writing`, `reading`, `running`, `busy`, `focus` |
 | `searching` | Wide-eyed scanning with squints and clue sparkles | `search`, `curious`, `scan` |
 | `wink` | Playful wink, hop, and gold sparkle burst | `proud`, `smug`, `subagents`, `delegating` |
 | `surprised` | Wide jittering eyes with flashing shock marks | `alert`, `asking`, `needs_you`, `shock` |
-| `starry` | Pulsing four-point stars in both irises with hairpin flash | `excited`, `amazed`, `gift`, `refilled` |
+| `starry` | Pulsing golden-white four-point stars in both irises & floating sparkles | `excited`, `amazed`, `gift`, `refilled` |
 | `pat` | Blissful closed eyes leaning into a head pat with pulsing blush | `pet`, `petted`, `love`, `bliss`, `purr` |
 | `sleepy` | Heavy eyelids drifting shut and nodding off with floating `z`s | `sleep`, `sleeping`, `tired`, `yawn`, `low_quota` |
 | `annoyed` | Narrowed glare with a throbbing red anger mark | `pout`, `angry`, `puffed`, `redhot`, `jealous`, `sulk` |
@@ -60,7 +60,7 @@ Configurable from the BUSY Bar settings menu or web UI:
 - **Emotion** (`auto` or any of the 12 expressions): start in Auto-Idle cycling or lock to a fixed expression.
 - **Idle Switch (sec)** (`5–300`, default `14`): base interval between autonomous mood changes in Auto mode.
 - **Show Mood Label** (default `true`): briefly show the expression label on the front display when switching.
-- **Mood LED Glow** (default `false`): pulse the status LED with a matching tint when switching expressions.
+- **Mood LED Glow** (default `false`): when enabled, the status LED blinks in a matching color each time the expression changes.
 - **API Poll (ms)** (`500–10000`, step `500`, default `2000`): how often to poll the Storage Mailbox for agent commands.
 
 ---
@@ -185,13 +185,9 @@ Requires Python 3 + Pillow (`pip install pillow`):
 python tools/generate_assets.py
 ```
 
-This rebuilds `src/animations/hagemi_eyes.anim`, `src/appmeta/icon_front_8x8.png`, and `src/appmeta/icon_back_11x11.png` from the 12 key frames in `tools/art/hagemi_keys.png` via `tools/hagemi_frames.py`. To export per-loop preview GIFs, run `python tools/hagemi_frames.py <out-dir>`.
+This rebuilds `src/animations/hagemi_eyes.anim`, `src/appmeta/icon_front_8x8.png`, `src/appmeta/icon_back_11x11.png`, and `tools/art/hagemi_keys.png` via `tools/hagemi_frames.py`. Pass `--docs` to also regenerate `docs/images/expressions.gif` and `docs/images/showcase.gif`, or run `python tools/hagemi_frames.py <out-dir>` to export per-loop preview GIFs.
 
 ---
-
-## Acknowledgments
-
-Character design style inspired by **ZipZipPipe**'s work.
 
 ## License
 
