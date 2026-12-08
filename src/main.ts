@@ -1,5 +1,5 @@
 /**
- * Hagemi Eyes — Pixel art Gemini-chan animated eyes for BUSY Bar.
+ * Hagemi Eyes — Animated pixel-art eyes for BUSY Bar.
  *
  * Features:
  *   - 12 vivid, continuously animated pixel art expressions (never static) played via `.anim`

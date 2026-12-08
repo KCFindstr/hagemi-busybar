@@ -2,7 +2,7 @@
   "name": "hagemi-busybar",
   "private": true,
   "version": "0.1.0",
-  "description": "Pixel art Gemini-chan (Hagemi) animated eyes with agent API and button controls",
+  "description": "Animated pixel-art eyes companion for BUSY Bar with agent API and button controls",
   "author": "KCFindstr",
   "type": "module",
   "scripts": {

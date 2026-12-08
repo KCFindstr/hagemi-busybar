@@ -3,7 +3,7 @@
 Hagemi Eyes front-display frames, built from the 12 cleaned 72x16 key frames in
 `tools/art/hagemi_keys.png` (one 72x16 row per expression, in `NAMES` order).
 
-The key frames come from Codex (diffusion) concept sheets, snapped to a fixed palette and
+The key frames are snapped to a fixed palette and
 cleaned up: flat skin with shadows only where the hair casts it, one shared hair layer and star
 pin, no mouth except on happy. The art direction is to keep those eyes and hair, so the
 animations move the key frames' own pixels instead of redrawing them:
@@ -14,7 +14,7 @@ animations move the key frames' own pixels instead of redrawing them:
   breeze(g, ...)  small hair parts translate 1 px sideways, each on its own schedule
 
 Only shapes that do not survive pixelation are drawn as sprites: the starry four-point star,
-the dizzy spiral, the anger mark (Codex's design: four red L pieces around a navy cross),
+the dizzy spiral, the anger mark (four red L pieces around a navy cross),
 and tiny sparkles.
 
 Sections (same names, lengths and beats as the earlier procedural design):
@@ -108,7 +108,7 @@ def load_keys(path: Path = KEYS_PNG) -> dict[str, Grid]:
 
 
 # ------------------------------------------------------------------------ star pin ----
-STAR = [  # Codex's iridescent pin, 7x7, outlined in hairline navy
+STAR = [  # Iridescent star pin, 7x7, outlined in hairline navy
     "...c...",
     "...W...",
     "..lWc..",
@@ -563,7 +563,7 @@ def sparkle(g: Grid, x: int, y: int, color: str, big: bool) -> Grid:
     return paste(g, {(x + a, y + b): ("white" if a == b == 0 else color) for (a, b) in SPARK_BIG})
 
 
-# Codex's anger mark: four red L pieces hugging a navy cross, navy outline (n = hairline, R = red)
+# Anger mark: four red L pieces hugging a navy cross, navy outline (n = hairline, R = red)
 ANGER_BIG = [
     "..nnnnnnn..",
     ".nnRRnRRnn.",

@@ -132,7 +132,7 @@ export const EMOTIONS: Readonly<Record<EmotionId, EmotionMeta>> = {
   },
 };
 
-/** Friendly aliases accepted by the agent control API (inspired by Hagemi / CrossPet states). */
+/** Friendly aliases accepted by the agent control API. */
 const EMOTION_ALIASES: Readonly<Record<string, EmotionId>> = {
   // Core names
   idle: "idle",

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Generate the pixel art animation (.anim) and menu icons for Hagemi Eyes (Gemini-chan).
+Generate the pixel art animation (.anim) and menu icons for Hagemi Eyes.
 
 By default the frames come from `tools/hagemi_frames.py`: 12 cleaned 72x16 key frames
-(`tools/art/hagemi_keys.png`, from Codex concept sheets) animated by moving their own pixels,
+(`tools/art/hagemi_keys.png`) animated by moving their own pixels,
 plus a `<name>_out` / `<name>_in` blink-through transition per expression. The encoder and the
 icons live here. `--legacy` renders the earlier procedural art below instead:
 
@@ -12,7 +12,7 @@ Composition of the legacy art (72x16 front display):
     9x11 heterochromia irises, minimal shaded sclera, swooping warm-edged eyelashes, delicate eyelid
     crease, asymmetric sweeping lavender bangs, subtle cheek blush, and cute 2px nose dot).
   - Left & right 18px wings (x=0..17, x=54..71): flowing layered periwinkle->lavender->lilac anime
-    hair locks, Hagemi's iridescent 4-point Gemini star hairpin on the right temple, and soft dark
+    hair locks, Hagemi's iridescent 4-point star hairpin on the right temple, and soft dark
     starlight outer padding that blends seamlessly into the BUSY Bar's black bezel.
 
 Produces:
@@ -56,7 +56,7 @@ def lerp_rgb(a: RGB, b: RGB, t: float) -> RGB:
 
 
 # ---------------------------------------------------------------------------
-# Authentic Anime Pixel-Art Palette (Hagemi / Gemini-chan)
+# Anime Pixel-Art Palette (Hagemi)
 # ---------------------------------------------------------------------------
 PAL = {
     # Outer bezel-blending midnight cosmos background
@@ -109,7 +109,7 @@ PAL = {
     "gld_brt": hx("#FFD838"),
     "gld_glw": hx("#FFF29A"),
     "gld_core": hx("#FFFCE2"),
-    # Catchlights & Iridescent Gemini Star Hairpin
+    # Catchlights & Iridescent Star Hairpin
     "white": hx("#FFFFFF"),
     "star_cyan": hx("#64EEFF"),
     "star_blue": hx("#789EFF"),
@@ -148,7 +148,7 @@ class Canvas:
 
 
 # ---------------------------------------------------------------------------
-# Hand-Crafted 9x11 Anime Jewel Iris Matrix (Modelled directly on EYES TUTORIAL!)
+# Hand-Crafted 9x11 Anime Jewel Iris Matrix
 #
 # Legend:
 #   . = transparent (sclera shows through)
@@ -192,7 +192,7 @@ IRIS_SMALL = [
     "..LML..",
 ]
 
-# Starry Gemini 4-point star jewel iris (9x11)
+# Starry 4-point star jewel iris (9x11)
 IRIS_STAR_A = [
     ".RSSSSSR.",
     "RSSWSWSDR",
@@ -317,7 +317,7 @@ def draw_backdrop_and_face(
                 c.blend(bx, 15 + bob_y, PAL["blush_hot"], 0.82)
                 c.blend(bx + 1, 14 + bob_y, PAL["blush_hot"], 0.78)
 
-    # Cute anime 2x1 rose nose shadow dot right at bottom center (matching EYES TUTORIAL!)
+    # Cute anime 2x1 rose nose shadow dot right at bottom center
     ny = min(14, 14 + bob_y)
     c.put(35, ny, PAL["nose_dot"])
     c.put(36, ny, PAL["nose_dot"])
@@ -497,7 +497,7 @@ def draw_anime_eye(
             if py - 1 >= 1 and lid_top < 2:
                 c.blend(px, py - 1, PAL["lash_warm"], 0.42)
 
-    # Dramatic anime outer lash wing accents (just like EYES TUTORIAL #1 & #3!)
+    # Dramatic anime outer lash wing accents
     wing_x = emid + (-6 if is_left else 6)
     wing_in = emid + (-5 if is_left else 5)
     c.blend(wing_x, ly + (1 if lid_top < 2 else 0), PAL["lash_warm"], 0.72)
@@ -625,7 +625,7 @@ def draw_closed_eye(
 
 
 # ---------------------------------------------------------------------------
-# Flowing Layered Anime Hair Locks, Diagonal Bangs & Gemini Star Hairpin
+# Flowing Layered Anime Hair Locks, Diagonal Bangs & Star Hairpin
 # ---------------------------------------------------------------------------
 def draw_anime_hair_and_star(
     c: Canvas,
@@ -636,7 +636,7 @@ def draw_anime_hair_and_star(
     """
     Draw Hagemi's rich layered periwinkle->lavender->lilac wavy hair extending horizontally
     to frame the 36px face naturally across the 72x16 bar, plus sweeping asymmetric bangs
-    and her iridescent 4-point Gemini star hairpin.
+    and her iridescent 4-point star hairpin.
     """
     # Left flowing wavy hair locks (x = outer_left .. inner_face_edge)
     # Extends gracefully from x=5..17 so outer x=0..4 shows dark starry bezel padding!
@@ -713,7 +713,7 @@ def draw_anime_hair_and_star(
         else:
             c.put(x, 0, PAL["hair_light"] if (x % 4 != 0) else PAL["hair_shine"])
 
-    # Sweeping Asymmetric Layered Anime Center Bangs (inspired directly by EYES TUTORIAL #2, #3, #4!)
+    # Sweeping Asymmetric Layered Anime Center Bangs
     # Sweeps gracefully from upper-left toward center-right with wispy curved tip + side strand!
     # Always starts at y=0 so hair never detaches from the top edge during vertical bob!
     bang_rows = [
@@ -749,7 +749,7 @@ def draw_anime_hair_and_star(
                 col = PAL["hair_light"]
             c.put(xx, yy, col)
 
-    # Delicate wispy side strands dipping organically over the inner brows (just like reference #1 & #3!)
+    # Delicate wispy side strands dipping organically over the inner brows
     wisps = [
         (29, 2, PAL["hair_light"]), (30, 3, PAL["hair_tip"]),
         (42, 2, PAL["hair_light"]), (41, 3, PAL["hair_light"]), (40, 4, PAL["hair_tip"]),
@@ -762,8 +762,8 @@ def draw_anime_hair_and_star(
         c.put(sx, sy, wcol)
         c.blend(sx, sy + 1, PAL["skin_hair_sh"], 0.38)
 
-    # Iconic Gemini 4-point iridescent star hairpin nestled on right side hair (centered at 61, 5)
-    draw_gemini_hairpin(c, 61, 5 + bob_y, star_phase)
+    # Iridescent 4-point star hairpin nestled on right side hair (centered at 61, 5)
+    draw_star_hairpin(c, 61, 5 + bob_y, star_phase)
 
     # Subtle glowing star glint in left side hair for aesthetic balance
     glint = 0.5 + 0.5 * math.sin(star_phase * 2.0 * math.pi + 1.3)
@@ -776,8 +776,8 @@ def draw_anime_hair_and_star(
             c.blend(11, 5 + bob_y, PAL["star_gold"], (glint - 0.45) * 0.75)
 
 
-def draw_gemini_hairpin(c: Canvas, cx: int, cy: int, phase: float) -> None:
-    """Hagemi's iconic iridescent 4-point Gemini star hairpin with gently pulsing facets."""
+def draw_star_hairpin(c: Canvas, cx: int, cy: int, phase: float) -> None:
+    """Hagemi's iridescent 4-point star hairpin with gently pulsing facets."""
     pulse = 0.5 + 0.5 * math.sin(phase * 2.0 * math.pi)
     cyan = lerp_rgb(PAL["star_cyan"], PAL["white"], pulse * 0.35)
     lilac = lerp_rgb(PAL["star_lilac"], PAL["white"], (1.0 - pulse) * 0.35)
@@ -889,7 +889,7 @@ def gen_idle(n: int = 48) -> list[Image.Image]:
 
 
 def gen_happy(n: int = 24) -> list[Image.Image]:
-    """Joyful smiling eyes (^ ^) with bouncy cheer bob, rosy blush lines, and floating Gemini sparkles."""
+    """Joyful smiling eyes (^ ^) with bouncy cheer bob, rosy blush lines, and floating sparkles."""
     frames: list[Image.Image] = []
     for i in range(n):
         t = i / n
@@ -1034,7 +1034,7 @@ def gen_surprised(n: int = 24) -> list[Image.Image]:
 
 
 def gen_starry(n: int = 24) -> list[Image.Image]:
-    """Amazed / excited / quota refilled: glowing 4-point Gemini stars shining inside huge jewel irises!"""
+    """Amazed / excited: glowing 4-point stars shining inside huge jewel irises!"""
     frames: list[Image.Image] = []
     for i in range(n):
         t = i / n
@@ -1585,7 +1585,7 @@ def main() -> None:
     if args.legacy:
         named = [(name, fn()) for name, fn in EMOTION_GENERATORS]
     else:
-        # Codex-derived key frames, animated by moving their own pixels (see hagemi_frames.py):
+        # Cleaned key frames, animated by moving their own pixels (see hagemi_frames.py):
         # 12 loops, then a `<name>_out` (1 frame) and a `<name>_in` (2 frames) per expression.
         import hagemi_frames as HF
 

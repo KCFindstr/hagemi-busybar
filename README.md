@@ -1,6 +1,6 @@
 # Hagemi Eyes
 
-Animated pixel-art **Gemini-chan (Hagemi)** eyes for the [BUSY Bar](https://busy.app) (`72×16` front RGB LED matrix + `160×80` back OLED).
+Animated pixel-art eyes (**Hagemi Eyes**) for the [BUSY Bar](https://busy.app) (`72×16` front RGB LED matrix + `160×80` back OLED).
 
 <p align="center">
   <img src="docs/images/showcase.gif" alt="Hagemi Eyes showcase" />
@@ -11,7 +11,7 @@ Animated pixel-art **Gemini-chan (Hagemi)** eyes for the [BUSY Bar](https://busy
 - **12 living pixel-art expressions** packed into a native BUSY Bar `.anim` asset (`392` frames @ `10 FPS`) with blinks, glances, sparkles, and subtle 1 px hair breeze — no expression is ever static.
 - **Smooth blink-through transitions** whenever her mood changes (`half-shut → closed → half-open → new mood`).
 - **Playful hardware interactions**: turn the wheel to browse moods, pat her head, or poke her to watch her react.
-- **Zero-server Agent Control (Storage Mailbox)**: push expressions directly to your BUSY Bar from AI coding agents (Claude Code, Codex, Antigravity) or any script using the bar's built-in HTTP API.
+- **Zero-server Agent Control (Storage Mailbox)**: push expressions directly to your BUSY Bar from AI coding agents or any script using the bar's built-in HTTP API.
 - **Synced back OLED dashboard** showing the current mood, kaomoji, control mode (`AUTO` / `LOCK` / `API`), and button hints.
 - **Wide firmware support**: runs on BUSY Bar firmware `1.3.1`, `1.4.1`, and `1.5.1` (default 128 KiB heap).
 
@@ -189,9 +189,10 @@ This rebuilds `src/animations/hagemi_eyes.anim`, `src/appmeta/icon_front_8x8.png
 
 ---
 
-## License & Credits
+## Acknowledgments
 
-- **Code:** [MIT License](LICENSE).
-- **Character Art & Animation Assets** (`src/animations/hagemi_eyes.anim`, `src/appmeta/icon_*.png`, `tools/art/hagemi_keys.png`, `docs/images/*.gif`): [CC BY-NC-SA 4.0](https://github.com/lokicorvus/crosspet/blob/main/characters/LICENSE.md).
-- **Character Design Credit:** Original Gemini-chan (Hagemi) character design by **ZipZipPipe (Bilibili)**.
-- Fan-art homage; not affiliated with Google.
+Character design style inspired by **ZipZipPipe**'s work.
+
+## License
+
+All source code, pixel-art assets, animations, icons, and preview media in this repository are licensed under the [MIT License](LICENSE).

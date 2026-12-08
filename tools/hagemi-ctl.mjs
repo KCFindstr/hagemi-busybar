@@ -2,7 +2,7 @@
 /**
  * Hagemi Eyes — Storage Mailbox CLI
  *
- * Zero-dependency helper for AI agents (Antigravity, Claude Code, Codex, scripts, etc.)
+ * Zero-dependency helper for AI agents and scripts
  * to control Hagemi Eyes on a BUSY Bar (USB 10.0.4.20 / Wi-Fi) or BUSY Bar Emulator (127.0.0.1:8640)
  * via the on-device Storage Mailbox.
  *
